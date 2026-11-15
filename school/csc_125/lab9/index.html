@@ -1,183 +1,204 @@
 <!doctype html>
 <html lang="en" data-bs-theme="light">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lab 9</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.css" rel="stylesheet"
-        crossorigin="anonymous">
-</head>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+  </head>
 
-<body class="container text-center">
+  <body class="container text-center">
     <header>
-        <h1>DevPortal|Intermediate JS Lab</h1>
+      <h1>DevPortal|Intermediate JS Lab</h1>
     </header>
     <main>
-        <div class="row justify-content-around">
-            <div class="card col-12 col-lg-4 col-md-6 my-2" id="dynamic-service-registry-card">
-                <h5 class="card-header">Active System Modules</h5>
-                <div class="card-body">
-                    <form class="row align-items-center">
-                        <div class="mb-3 col">
-                            <label for="addSystemModule">Add New System Module</label>
-                            <input type="text" name="newSystem" class="form-control" id="exampleInputEmail1"
-                                aria-describedby="addSystemModuleHelp">
-                            <div id="addSystemModuleHelp" class="form-text">System modules names must include visible
-                                text.</div>
-
-                            <button type="submit" class="btn btn-primary mb-2">Submit</button>
-                        </div>
-                    </form>
-                    <ul class="list-group list-group-flush" id="module-list">
-                    </ul>
+      <div class="row justify-content-around">
+        <div
+          class="card col-12 col-lg-4 col-md-6 my-2"
+          id="dynamic-service-registry-card"
+        >
+          <h5 class="card-header">Active System Modules</h5>
+          <div class="card-body">
+            <form class="row align-items-center">
+              <div class="mb-3 col">
+                <label for="addSystemModule">Add New System Module</label>
+                <input
+                  type="text"
+                  name="newSystem"
+                  class="form-control"
+                  id="exampleInputEmail1"
+                  aria-describedby="addSystemModuleHelp"
+                />
+                <div id="addSystemModuleHelp" class="form-text">
+                  System modules names must include visible text.
                 </div>
-            </div>
 
-            <div class="card col-6 col-lg-2 col-md-3 my-2" id="theme-switcher-card">
-                <h5 class="card-header">Theme Switcher</h5>
-                <div class="card-body">
-                    <p class="card-text">Current Theme</p>
-                    <button type="submit" class="btn btn-primary" id="toggle-btn">Toggle theme</button>
-                </div>
-            </div>
+                <button type="submit" class="btn btn-primary mb-2">
+                  Submit
+                </button>
+              </div>
+            </form>
+            <ul class="list-group list-group-flush" id="module-list"></ul>
+          </div>
         </div>
+
+        <div
+          class="card col-6 col-lg-2 col-md-3 my-2 align-self-start"
+          id="theme-switcher-card"
+        >
+          <h5 class="card-header">Theme Switcher</h5>
+          <div class="card-body">
+            <p class="card-text">Current Theme</p>
+            <button type="submit" class="btn btn-primary" id="toggle-btn">
+              Toggle theme
+            </button>
+          </div>
+        </div>
+      </div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.js"
-        crossorigin="anonymous"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.js"
+      crossorigin="anonymous"
+    ></script>
     <script>
-        const themeToggleBtn = document.querySelector("#toggle-btn");
-        const html = document.querySelector("html");
-        const systemModuleCard = document.querySelector("#dynamic-service-registry-card");
-        const themeSwitcherCard = document.querySelector("#theme-switcher-card");
+      const themeToggleBtn = document.querySelector("#toggle-btn");
+      const html = document.querySelector("html");
+      const systemModuleCard = document.querySelector(
+        "#dynamic-service-registry-card",
+      );
+      const themeSwitcherCard = document.querySelector("#theme-switcher-card");
 
+      class SystemModules {
+        moduleListQuerySelector = "#module-list";
+        formQuerySelector = "form";
+        moduleListArray = [
+          { name: "Authentication Engine", badge: "Mostly works" },
+          { name: "Database Connector", badge: "Never lies" },
+          { name: "Cloud Storage API", badge: "Bill due soon" },
+          { name: "Logging Service", badge: "Life Saver" },
+        ];
 
-        class SystemModules {
-            moduleListQuerySelector = "#module-list";
-            formQuerySelector = "form";
-            formButtonQuerySelector = "form button";
-            moduleListArray = [
-                { "name": "Authentication Engine", "badge": "Mostly works" },
-                { "name": "Database Connector", "badge": "Never lies" },
-                { "name": "Cloud Storage API", "badge": "Bill due soon" },
-                { "name": "Logging Service", "badge": "Life Saver" }
-            ];
-
-            constructor(card) {
-                this.card = card;
-            }
-
-            getForm() {
-                return this.card.querySelector(this.formQuerySelector);
-            }
-
-            getButton() {
-                return this.card.querySelector(this.formButtonQuerySelector);
-            }
-
-            getModuleListElement() {
-                return this.card.querySelector(this.moduleListQuerySelector);
-            }
-
-            clearModuleListUI() {
-                let list_ui = this.getModuleListElement();
-                list_ui.innerHTML = "";
-            }
-
-            addSystemModule(item, badge = "newly added") {
-                this.moduleListArray.push({ "name": item, "badge": badge });
-                this.clearModuleListUI();
-                this.buildModuleListUI();
-            }
-
-            buildModuleListUI() {
-                let list_ui = this.getModuleListElement();
-
-                this.moduleListArray.forEach((item) => {
-                    let li = document.createElement("li");
-                    let span = document.createElement("span");
-
-                    li.textContent = `${item.name} `;
-                    li.classList.add("list-group-item");
-                    span.textContent = item.badge;
-                    span.classList.add("badge");
-                    span.classList.add("rounded-pill");
-                    span.classList.add("text-bg-primary");
-                    li.appendChild(span);
-                    list_ui.append(li);
-                })
-            }
-
-            setUp() {
-                this.buildModuleListUI();
-            }
+        constructor(card) {
+          this.card = card;
         }
 
-        class ThemeSwitcher {
-            constructor(card) {
-                this.card = card;
-            }
-
-            updatedTheme() {
-                let currentTheme = html.getAttribute("data-bs-theme");
-                let text = `Current Theme: ${currentTheme}`;
-                this.card.querySelector(".card-text").textContent = text;
-                console.log(`New current theme is ${currentTheme}`);
-            }
-
-            setUp() {
-                this.updatedTheme();
-            }
+        getForm() {
+          return this.card.querySelector(this.formQuerySelector);
+        }
+        clearFormText() {
+          let form = this.getForm();
+          form.querySelector("input[name='newSystem']").value = "";
         }
 
-        console.log("Initializing classes and calling setup methods start");
-        let systemModules = new SystemModules(systemModuleCard);
-        systemModules.setUp();
-
-        const systemModulesForm = systemModules.getForm();
-
-        let themeSwitcher = new ThemeSwitcher(themeSwitcherCard);
-        themeSwitcher.setUp();
-        console.log("Initializing classes and calling setup methods end");
-
-        function addSystemModuleHandler(event) {
-            event.preventDefault();
-
-            // Get form data
-            let data = new FormData(systemModules.getForm());
-            let newSystem = data.get("newSystem").trim();
-            if (!newSystem) {
-                alert("Valid system module requires visual text...");
-                return;
-            }
-            systemModules.addSystemModule(newSystem);
+        getModuleListElement() {
+          return this.card.querySelector(this.moduleListQuerySelector);
         }
 
-        systemModulesForm.addEventListener("submit", addSystemModuleHandler);
+        clearModuleListUI() {
+          let list_ui = this.getModuleListElement();
+          list_ui.innerHTML = "";
+        }
 
-        function themeToggleHandler() {
-            /*
+        addSystemModule(item, badge = "newly added") {
+          this.moduleListArray.push({ name: item, badge: badge });
+          this.clearModuleListUI();
+          this.buildModuleListUI();
+          this.clearFormText();
+        }
+
+        buildModuleListUI() {
+          let list_ui = this.getModuleListElement();
+
+          this.moduleListArray.forEach((item) => {
+            let li = document.createElement("li");
+            let span = document.createElement("span");
+
+            li.textContent = `${item.name} `;
+            li.classList.add("list-group-item");
+            span.textContent = item.badge;
+            span.classList.add("badge");
+            span.classList.add("rounded-pill");
+            span.classList.add("text-bg-primary");
+            li.appendChild(span);
+            list_ui.append(li);
+          });
+        }
+
+        setUp() {
+          this.buildModuleListUI();
+        }
+      }
+
+      class ThemeSwitcher {
+        constructor(card) {
+          this.card = card;
+        }
+
+        updatedTheme() {
+          let currentTheme = html.getAttribute("data-bs-theme");
+          let text = `Current Theme: ${currentTheme}`;
+          this.card.querySelector(".card-text").textContent = text;
+          console.log(`New current theme is ${currentTheme}`);
+        }
+
+        setUp() {
+          this.updatedTheme();
+        }
+      }
+
+      console.log("Initializing classes and calling setup methods start");
+      let systemModules = new SystemModules(systemModuleCard);
+      systemModules.setUp();
+
+      const systemModulesForm = systemModules.getForm();
+
+      let themeSwitcher = new ThemeSwitcher(themeSwitcherCard);
+      themeSwitcher.setUp();
+      console.log("Initializing classes and calling setup methods end");
+
+      function addSystemModuleHandler(event) {
+        event.preventDefault();
+
+        // Get form data
+        let data = new FormData(systemModules.getForm());
+        let newSystem = data.get("newSystem").trim();
+        if (!newSystem) {
+          alert(
+            "Invalid System Module -- Please add visible text to the value.",
+          );
+          return;
+        }
+        systemModules.addSystemModule(newSystem);
+      }
+
+      systemModulesForm.addEventListener("submit", addSystemModuleHandler);
+
+      function themeToggleHandler() {
+        /*
             The initial implementation used the classList toggle method for
             changing the themes, but I couldn't get the card header background right.
             So I used bootstraps native light and dark theme solution instead.
 
             docs: https://getbootstrap.com/docs/5.3/customize/color-modes/
-            */
-            console.log("theme toggle button Handler start");
-            let currentTheme = html.getAttribute("data-bs-theme");
-            if (currentTheme === "light") {
-                html.setAttribute("data-bs-theme", "dark");
-            } else {
-                html.setAttribute("data-bs-theme", "light");
-            }
-
-            themeSwitcher.updatedTheme();
-
-            console.log("theme toggle button Handler end");
+        */
+        console.log("theme toggle button Handler start");
+        let currentTheme = html.getAttribute("data-bs-theme");
+        if (currentTheme === "light") {
+          html.setAttribute("data-bs-theme", "dark");
+        } else {
+          html.setAttribute("data-bs-theme", "light");
         }
 
-        themeToggleBtn.addEventListener("click", themeToggleHandler);
-    </script>
-</body>
+        themeSwitcher.updatedTheme();
 
+        console.log("theme toggle button Handler end");
+      }
+
+      themeToggleBtn.addEventListener("click", themeToggleHandler);
+    </script>
+  </body>
 </html>
