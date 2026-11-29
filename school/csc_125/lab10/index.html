@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lab 10</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container text-center">
+        <nav class="navbar navbar-dark bg-dark alert alert-info" id="cluster-banner">
+            <div class="container-fluid">
+                <div class="navbar-brand row w-100">
+                    <div class="col">
+                        <img src="https://w7.pngwing.com/pngs/508/202/png-transparent-cloud-logo.png" alt="Logo"
+                            width="30" height="24" class="d-inline-block align-text-top">
+                        Cloud Infrastructure Operation Dashboard
+                    </div>
+                    <div class="col text-end">
+                        <p>State: <span id="cluster-state">Normal</span></p>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="row justify-content-around">
+
+            <div class="card col-12 col-lg-4 col-md-6 my-2 align-self-start" id="system-alert-card">
+                <h5 class="card-header">System Alerts &amp; Visual FX</h5>
+                <div class="card-body d-flex flex-wrap gap-1">
+                    <button type="button" class="btn btn-primary" id="btn-toggle-severity">
+                        Toggle Severity
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btn-fade-banner">
+                        Fade Banner
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btn-slide-banner">
+                        Slide Banner
+                    </button>
+                </div>
+            </div>
+
+            <div class="card col-12 col-lg-4 col-md-6 my-2" id="deployment-queue">
+                <h5 class="card-header">Active Deployment Queue</h5>
+                <div class="card-body">
+                    <form class="row align-items-center" id="deployment-form">
+                        <label for="deployment-input">Deployment Item</label>
+                        <input type="text" name="deploymentItem" class="form-control"
+                            aria-describedby="addDeploymentItem" id="deployment-input">
+                        <div id="addDeploymentItem" class="form-text">
+                            Deployment Item Name must include visible text.
+                        </div>
+                        <button type="submit" class="btn btn-primary mb-2">
+                            Enqueue
+                        </button>
+                    </form>
+                    <ul class="list-group list-group-flush" id="deployment-list">
+                        <li class="list-group-item">
+                            Task Servers
+                            <span class="badge rounded-pill text-bg-success">
+                                verified
+                            </span>
+                        </li>
+                        <li class="list-group-item">
+                            Application Servers
+                            <span class="badge rounded-pill text-bg-primary">
+                                in progress
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.js"></script>
+    <script>
+        $().ready(() => {
+            const $banner = $("#cluster-banner");
+            const $systemAlertCard = $("#system-alert-card");
+            const $deploymentForm = $("#deployment-form");
+
+            // Deployment form submit
+            $deploymentForm.on("submit", (event) => {
+                event.preventDefault();
+
+                let data = new FormData($deploymentForm[0]);
+                let newDeploymentItem = data.get("deploymentItem").trim();
+
+                if (!newDeploymentItem) {
+                    alert("Invalid deployment item -- Please add visible text to the value");
+                    $("input#deployment-input").val("");
+                    return;
+                }
+
+                let li = document.createElement("li");
+                let span = document.createElement("span");
+
+                li.textContent = `${newDeploymentItem} `;
+                li.classList.add("list-group-item");
+
+                span.textContent = "pending";
+                span.classList.add("badge");
+                span.classList.add("rounded-pill");
+                span.classList.add("text-bg-warning");
+
+                li.appendChild(span);
+
+                $("#deployment-list").append(li);
+
+                $("input#deployment-input").val("");
+
+
+            });
+
+            // System alerts and Visual FX's buttons
+            $("#btn-toggle-severity").on("click", () => {
+                const $clusterState = $("#cluster-state");
+
+                if ($clusterState.text() === "Normal") {
+                    $clusterState.text("Critical");
+                    if (!$clusterState.hasClass("fw-bolder")) {
+                        $clusterState.toggleClass("fw-bolder")
+                    }
+
+                    if (!$banner.hasClass("alert-danger")) {
+                        $banner.toggleClass("alert-danger");
+                    }
+                    if ($banner.hasClass("alert-info")) {
+                        $banner.toggleClass("alert-info");
+                    }
+
+                } else {
+                    $clusterState.text("Normal");
+                    if ($clusterState.hasClass("fw-bolder")) {
+                        $clusterState.toggleClass("fw-bolder")
+                    }
+                    if ($banner.hasClass("alert-danger")) {
+                        $banner.toggleClass("alert-danger");
+                    }
+                    if (!$banner.hasClass("alert-info")) {
+                        $banner.toggleClass("alert-info");
+                    }
+                }
+
+            });
+            $("#btn-fade-banner").on("click", () => {
+                $banner.fadeToggle(400);
+            });
+            $("#btn-slide-banner").on("click", () => {
+                $banner.slideToggle(400);
+            });
+
+        });
+    </script>
+</body>
+
+</html>
