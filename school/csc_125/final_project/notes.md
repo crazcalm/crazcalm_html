@@ -103,3 +103,30 @@ The inputs are pretty flexable. I will need to add more valdators to the input. 
 I also need to decide on the angle fields. I am thinking that the user will put in the `value` for `value * Math.PI` so that it will be easier for them to put in the value (It is hard to manually put in the value for 2PI...)
 
 I also need to figure out a good way of displaying instructions for what the form inputs are...
+
+## 12/06/2026 TODOs
+
+- [x] Create validator for counterclockwise
+- [x] add counterclockwse to the arc command (was already there)
+- [ ] consider added "optional args" to base command class
+- [x] create list commands -- visible on the screen
+- [x] create a draw function to write draw on the screen (just to show that the idea works...)
+
+## Next steps:
+
+The proof of concept is done. Now I need to make this look like and actual project and add the local storage save functionality.
+
+I will use my notebook for UI Desgin notes, but I can write my long list of programming TODOs here.
+
+- [ ] Add list of viable command when form selection error appears
+- [ ] Add section to form that explains the commands (possibly links to the appropriate MDN page).
+- [ ] Switch document.querySelector to use Jquery
+- [ ] Add demo programs that can be ran
+- [ ] Add a button to reset current list of commands
+- [ ] add a button to remove the most recent command
+- [ ] Add a save button
+- [ ] update the form names xPosition and yPosition to be x and y because I think I can then reuse the technique for creating the commands again when I load them from local storage.
+- [ ] The demo programs can be saved as JSON files and be loaded the same way as the local storage.
+- [ ] A README that explains the project
+
+If I can accomplish the above and also create a decent bootstrap frontend for it, I will be done.

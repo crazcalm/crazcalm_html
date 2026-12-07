@@ -1,5 +1,10 @@
+const formCommand = document.querySelector("form");
 const formCommandSelector = document.querySelector("form #selectCommand");
 const formCommandTemplateArea = document.querySelector("#commandArgForForm");
+const htmlCommandList = document.querySelector("#commandList");
+const drawOnCanvasButton = document.querySelector("#drawOnCanvasButton");
+const resetCanvasButton = document.querySelector("#resetCanvasButton");
+
 const commandSelectorTemplateMapping = new Map();
 commandSelectorTemplateMapping.set("arc", "#ArcArgTemplate");
 commandSelectorTemplateMapping.set("moveTo", "#XYArgTemplate");
@@ -43,5 +48,65 @@ function formCommandSelectorHandler(event) {
   formCommandTemplateArea.appendChild(fieldsetHTML);
 }
 
+function formCommandButtonSubmitHandler(event) {
+  event.preventDefault();
+
+  let data = new FormData(formCommand);
+  console.log(data);
+
+  let command = window.MyApp.commands.commandFactoryFromJSON(
+    Object.fromEntries(data),
+  );
+  commandList.push(command);
+  commandList.clearHTML(htmlCommandList);
+  commandList.addToHTML(htmlCommandList);
+}
+
 // EventHandlers
 formCommandSelector.addEventListener("change", formCommandSelectorHandler);
+formCommand.addEventListener("submit", formCommandButtonSubmitHandler);
+resetCanvasButton.addEventListener("click", () => {
+  ctx.reset();
+});
+drawOnCanvasButton.addEventListener("click", () => {
+  ctx.beginPath();
+  commandList.draw(ctx);
+  ctx.stroke();
+});
+
+// Testing out ideas area:
+class CommandList {
+  constructor() {
+    this.list = [];
+  }
+  push(item) {
+    this.list.push(item);
+  }
+  pop(item) {
+    return this.list.pop();
+  }
+  get length() {
+    return this.list.length;
+  }
+  addToHTML(element) {
+    for (let command of this.list) {
+      let li = document.createElement("li");
+      li.textContent = command.toString("ctx.");
+      element.appendChild(li);
+    }
+  }
+  clearHTML(element) {
+    if (element.children.length > 0) {
+      for (let child of element.children) {
+        child.remove();
+      }
+    }
+  }
+  draw(context) {
+    for (let command of this.list) {
+      command.callCommand(context);
+    }
+  }
+}
+
+let commandList = new CommandList();
