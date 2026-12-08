@@ -10,36 +10,40 @@ import {
   EndAngle,
   Counterclockwise,
 } from "./values.js";
+import {
+  BoundValidator,
+  RadiansValidator,
+  BooleanValidator,
+  PositiveValidator,
+} from "./validators.js";
 
-function commandFactoryFromJSON(payload) {
+function commandFactoryFromJSON(payload, xBound, yBound) {
   /*
     { commandName → "arc", xPosition → "1", yPosition → "1", radius → "2", startAngle → "0.0001", endAngle → "-0.0003" }
      { commandName → "moveTo", xPosition → "1", yPosition → "2" }
     */
   let result;
-  switch (payload["commandName"]) {
+  switch (payload["name"]) {
     case "arc":
-      // TODO: Add counterclockwise to html field list for arc
-      //[x, y, radius, startAngle, endAngle, counterclockwise],
       result = new Arc(
-        new X(payload["xPosition"]),
-        new Y(payload["yPosition"]),
-        new Radius(payload["radius"]),
-        new StartAngle(payload["startAngle"]),
-        new EndAngle(payload["endAngle"]),
-        new Counterclockwise(payload["counterclockwise"]),
+        new X(payload["x"], new BoundValidator(0, xBound)),
+        new Y(payload["y"], new BoundValidator(0, yBound)),
+        new Radius(payload["radius"], new PositiveValidator()),
+        new StartAngle(payload["startAngle"], new RadiansValidator()),
+        new EndAngle(payload["endAngle"], new RadiansValidator()),
+        new Counterclockwise(payload["counterclockwise"], new BooleanValidator()),
       );
       break;
     case "moveTo":
       result = new MoveTo(
-        new X(payload["xPosition"]),
-        new Y(payload["yPosition"]),
+        new X(payload["x"], new BoundValidator(0, xBound)),
+        new Y(payload["y"], new BoundValidator(0, yBound)),
       );
       break;
     case "lineTo":
       result = new LineTo(
-        new X(payload["xPosition"]),
-        new Y(payload["yPosition"]),
+        new X(payload["x"], new BoundValidator(0, xBound)),
+        new Y(payload["y"], new BoundValidator(0, yBound)),
       );
       break;
     default:
@@ -47,6 +51,8 @@ function commandFactoryFromJSON(payload) {
         `${payload["commandName"]} is not a supported command name`,
       );
   }
+  // Calls the validate method on all the inputs
+  result.validate();
   return result;
 }
 

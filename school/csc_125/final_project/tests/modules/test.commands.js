@@ -61,7 +61,7 @@ describe("BaseCommand", function () {
 
   describe("toJSON()", () => {
     it("should create a json string of command", () => {
-      let expected = '{"name":"name1","args":[10,5]}';
+      let expected = JSON.stringify({ name: "name1", x: 10, y: 5 });
       assert.equal(command.toJSON(), expected);
     });
   });
@@ -88,49 +88,60 @@ describe("BaseCommand", function () {
 });
 
 describe("commandFactoryFromJSON", () => {
+  let xBound = 200;
+  let yBound = 300;
+
   it("should return Arc for arc", () => {
     let payload = {
-      commandName: "arc",
-      xPosition: 5,
-      yPosition: 10,
+      name: "arc",
+      x: 5,
+      y: 10,
       startAngle: 0,
-      endAngle: 5,
+      endAngle: 2,
       radius: 5,
       counterclockwise: true,
     };
-    let result = commandFactoryFromJSON(payload);
+    let result = commandFactoryFromJSON(payload, xBound, yBound);
     assert.isObject(result);
     assert.equal(
       result.toJSON(),
-      JSON.stringify({ name: "arc", args: [5, 10, 5, 0, 5, true] }),
+      JSON.stringify({
+        name: "arc",
+        x: 5,
+        y: 10,
+        radius: 5,
+        startAngle: 0,
+        endAngle: 6.283185307179586,
+        counterclockwise: true,
+      }),
     );
   });
 
   it("should return LineTo for lineTo", () => {
     let payload = {
-      commandName: "lineTo",
-      xPosition: 5,
-      yPosition: 10,
+      name: "lineTo",
+      x: 5,
+      y: 10,
     };
-    let result = commandFactoryFromJSON(payload);
+    let result = commandFactoryFromJSON(payload, xBound, yBound);
     assert.isObject(result);
     assert.equal(
       result.toJSON(),
-      JSON.stringify({ name: "lineTo", args: [5, 10] }),
+      JSON.stringify({ name: "lineTo", x: 5, y: 10 }),
     );
   });
 
   it("should return MoveTo for moveTo", () => {
     let payload = {
-      commandName: "moveTo",
-      xPosition: 5,
-      yPosition: 10,
+      name: "moveTo",
+      x: 5,
+      y: 10,
     };
-    let result = commandFactoryFromJSON(payload);
+    let result = commandFactoryFromJSON(payload, xBound, yBound);
     assert.isObject(result);
     assert.equal(
       result.toJSON(),
-      JSON.stringify({ name: "moveTo", args: [5, 10] }),
+      JSON.stringify({ name: "moveTo", x: 5, y: 10 }),
     );
   });
 });

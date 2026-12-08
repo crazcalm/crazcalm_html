@@ -1,4 +1,4 @@
-export { BaseValue, X, Y, StartAngle, EndAngle, Radius, Counterclockwise };
+import { ValidationError } from "../validators.js";
 
 class BaseValue {
     constructor(name, value, validator) {
@@ -22,7 +22,11 @@ class BaseValue {
         return this._validator;
     }
     validate() {
-        this._validator.validate(this.value);
+        try {
+            this._validator.validate(this.value);
+        } catch (error) {
+            throw new ValidationError(`${this.name}: Validation Error -- ${error.message}`);
+        }
     }
 }
 
@@ -34,30 +38,40 @@ class Counterclockwise extends BaseValue {
 
 class X extends BaseValue {
     constructor(value, validator) {
-        super("x", value, validator)
+        super("x", parseInt(value), validator)
     }
 }
 
 class Y extends BaseValue {
     constructor(value, validator) {
-        super("y", value, validator)
+        super("y", parseInt(value), validator)
     }
 }
 
 class StartAngle extends BaseValue {
     constructor(value, validator) {
-        super("startAngle", value, validator)
+        super(
+            "startAngle",
+            parseFloat(value) * Math.PI,
+            validator,
+        )
     }
 }
 
 class EndAngle extends BaseValue {
     constructor(value, validator) {
-        super("endAngle", value, validator)
+        super(
+            "endAngle",
+            parseFloat(value) * Math.PI,
+            validator,
+        )
     }
 }
 
 class Radius extends BaseValue {
     constructor(value, validator) {
-        super("radius", value, validator)
+        super("radius", parseInt(value), validator)
     }
 }
+
+export { BaseValue, X, Y, StartAngle, EndAngle, Radius, Counterclockwise };

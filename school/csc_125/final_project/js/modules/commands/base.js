@@ -41,7 +41,10 @@ class BaseCommand {
   }
 
   toJSON() {
-    let result = { name: this.name, args: this.getArgsList() };
+    let result = { name: this.name };
+    this.#argsInOrder().forEach((arg) => {
+      result[arg.name] = arg.value;
+    })
 
     return JSON.stringify(result);
   }

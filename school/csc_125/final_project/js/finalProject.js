@@ -20,9 +20,6 @@ function getCommandSelectorTemplateValue(name) {
 }
 
 function formCommandSelectorHandler(event) {
-  event;
-  console.log(event);
-
   if (formCommandTemplateArea.children.length > 0) {
     formCommandTemplateArea.children[0].remove();
   }
@@ -53,12 +50,26 @@ function formCommandButtonSubmitHandler(event) {
   let data = new FormData(formCommand);
   console.log(data);
 
-  let command = window.MyApp.commands.commandFactoryFromJSON(
-    Object.fromEntries(data),
-  );
+  let command;
+  try {
+    // created Command object
+    command = window.MyApp.commands.commandFactoryFromJSON(
+      Object.fromEntries(data),
+      parseInt(canvas.getAttribute("width")),
+      parseInt(canvas.getAttribute("height")),
+    );
+  } catch (error) {
+    alert(error.message);
+    return;
+  }
+
+  // add command to list
   commandList.push(command);
   commandList.clearHTML(htmlCommandList);
   commandList.addToHTML(htmlCommandList);
+
+  // Clear form
+  formCommand.querySelectorAll("input").forEach((element) => { element.value = ""; });
 }
 
 // EventHandlers
@@ -72,6 +83,13 @@ drawOnCanvasButton.addEventListener("click", () => {
   commandList.draw(ctx);
   ctx.stroke();
 });
+
+// Setup Function
+function setup() {
+  // Set the form select option to the first option
+  formCommandSelector.children[0].selected = true;
+}
+setup();
 
 // Testing out ideas area:
 class CommandList {

@@ -125,7 +125,7 @@ I will use my notebook for UI Desgin notes, but I can write my long list of prog
 - [ ] Add a button to reset current list of commands
 - [ ] add a button to remove the most recent command
 - [ ] Add a save button
-- [ ] update the form names xPosition and yPosition to be x and y because I think I can then reuse the technique for creating the commands again when I load them from local storage.
+- [X] update the form names xPosition and yPosition to be x and y because I think I can then reuse the technique for creating the commands again when I load them from local storage.
 - [ ] The demo programs can be saved as JSON files and be loaded the same way as the local storage.
 - [ ] A README that explains the project
 

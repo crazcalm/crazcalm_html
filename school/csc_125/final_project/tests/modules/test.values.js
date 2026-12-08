@@ -51,7 +51,7 @@ describe("BaseValue", function () {
 
     describe("validate()", () => {
         it("should throw an error when the value fails validation", () => {
-            assert.throws(() => { value.validate() }, ValidationError, "value <-1> must be positive")
+            assert.throws(() => { value.validate() }, ValidationError, "name1: Validation Error -- value <-1> must be positive")
         })
 
     });
