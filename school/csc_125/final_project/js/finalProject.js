@@ -13,9 +13,8 @@ commandSelectorTemplateMapping.set("lineTo", "#XYArgTemplate");
 function getCommandSelectorTemplateValue(name) {
   let result = commandSelectorTemplateMapping.get(name);
   if (result === undefined) {
-    throw new Error(
-      `${name} is not in the list of valid options (TODO: add options)`,
-    );
+    let options = Array.from(commandSelectorTemplateMapping.keys()).join(", ");
+    throw new Error(`${name} is not in the list of valid options: ${options}`);
   }
   return result;
 }
@@ -84,6 +83,9 @@ class CommandList {
   }
   pop(item) {
     return this.list.pop();
+  }
+  reset() {
+    this.list = [];
   }
   get length() {
     return this.list.length;

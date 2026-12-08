@@ -118,9 +118,9 @@ The proof of concept is done. Now I need to make this look like and actual proje
 
 I will use my notebook for UI Desgin notes, but I can write my long list of programming TODOs here.
 
-- [ ] Add list of viable command when form selection error appears
+- [x] Add list of viable command when form selection error appears
 - [ ] Add section to form that explains the commands (possibly links to the appropriate MDN page).
-- [ ] Switch document.querySelector to use Jquery
+- [ ] Switch document.querySelector to use Jquery (Will maybe use...)
 - [ ] Add demo programs that can be ran
 - [ ] Add a button to reset current list of commands
 - [ ] add a button to remove the most recent command
