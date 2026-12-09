@@ -111,7 +111,7 @@ describe("commandFactoryFromJSON", () => {
         y: 10,
         radius: 5,
         startAngle: 0,
-        endAngle: 6.283185307179586,
+        endAngle: 2,
         counterclockwise: true,
       }),
     );
