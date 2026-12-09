@@ -44,9 +44,9 @@ class BaseCommand {
     let result = { name: this.name };
     this.#argsInOrder().forEach((arg) => {
       result[arg.name] = arg.value;
-    })
+    });
 
-    return JSON.stringify(result);
+    return result;
   }
 
   toString(prefix_) {

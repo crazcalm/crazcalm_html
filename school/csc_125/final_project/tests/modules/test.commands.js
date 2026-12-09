@@ -62,7 +62,7 @@ describe("BaseCommand", function () {
   describe("toJSON()", () => {
     it("should create a json string of command", () => {
       let expected = JSON.stringify({ name: "name1", x: 10, y: 5 });
-      assert.equal(command.toJSON(), expected);
+      assert.equal(JSON.stringify(command), expected);
     });
   });
 
@@ -104,7 +104,7 @@ describe("commandFactoryFromJSON", () => {
     let result = commandFactoryFromJSON(payload, xBound, yBound);
     assert.isObject(result);
     assert.equal(
-      result.toJSON(),
+      JSON.stringify(result),
       JSON.stringify({
         name: "arc",
         x: 5,
@@ -126,7 +126,7 @@ describe("commandFactoryFromJSON", () => {
     let result = commandFactoryFromJSON(payload, xBound, yBound);
     assert.isObject(result);
     assert.equal(
-      result.toJSON(),
+      JSON.stringify(result),
       JSON.stringify({ name: "lineTo", x: 5, y: 10 }),
     );
   });
@@ -140,7 +140,7 @@ describe("commandFactoryFromJSON", () => {
     let result = commandFactoryFromJSON(payload, xBound, yBound);
     assert.isObject(result);
     assert.equal(
-      result.toJSON(),
+      JSON.stringify(result),
       JSON.stringify({ name: "moveTo", x: 5, y: 10 }),
     );
   });

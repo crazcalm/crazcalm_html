@@ -4,6 +4,9 @@ const formCommandTemplateArea = document.querySelector("#commandArgForForm");
 const htmlCommandList = document.querySelector("#commandList");
 const drawOnCanvasButton = document.querySelector("#drawOnCanvasButton");
 const resetCanvasButton = document.querySelector("#resetCanvasButton");
+const deleteLastCommandButton = document.querySelector("#deleteLastCommand");
+const deleteAllCommandsButton = document.querySelector("#deleteAllCommands");
+const loadExampleButton = document.querySelector("#loadExample");
 
 const commandSelectorTemplateMapping = new Map();
 commandSelectorTemplateMapping.set("arc", "#ArcArgTemplate");
@@ -69,7 +72,9 @@ function formCommandButtonSubmitHandler(event) {
   commandList.addToHTML(htmlCommandList);
 
   // Clear form
-  formCommand.querySelectorAll("input").forEach((element) => { element.value = ""; });
+  formCommand.querySelectorAll("input").forEach((element) => {
+    element.value = "";
+  });
 }
 
 // EventHandlers
@@ -82,6 +87,22 @@ drawOnCanvasButton.addEventListener("click", () => {
   ctx.beginPath();
   commandList.draw(ctx);
   ctx.stroke();
+});
+deleteLastCommandButton.addEventListener("click", () => {
+  if (commandList.length === 0) {
+    alert("No commands to delete");
+    return;
+  }
+  commandList.pop();
+  commandList.renderHTML(htmlCommandList);
+});
+deleteAllCommandsButton.addEventListener("click", () => {
+  if (commandList.length === 0) {
+    alert("No commands to delete");
+    return;
+  }
+  commandList.reset();
+  commandList.renderHTML(htmlCommandList);
 });
 
 // Setup Function
@@ -99,7 +120,7 @@ class CommandList {
   push(item) {
     this.list.push(item);
   }
-  pop(item) {
+  pop() {
     return this.list.pop();
   }
   reset() {
@@ -108,6 +129,12 @@ class CommandList {
   get length() {
     return this.list.length;
   }
+
+  renderHTML(element) {
+    this.clearHTML(element);
+    this.addToHTML(element);
+  }
+
   addToHTML(element) {
     for (let command of this.list) {
       let li = document.createElement("li");

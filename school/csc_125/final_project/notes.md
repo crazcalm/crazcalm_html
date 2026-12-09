@@ -122,11 +122,13 @@ I will use my notebook for UI Desgin notes, but I can write my long list of prog
 - [ ] Add section to form that explains the commands (possibly links to the appropriate MDN page).
 - [ ] Switch document.querySelector to use Jquery (Will maybe use...)
 - [ ] Add demo programs that can be ran
-- [ ] Add a button to reset current list of commands
-- [ ] add a button to remove the most recent command
+- [x] Add a button to reset current list of commands
+- [x] add a button to remove the most recent command
 - [ ] Add a save button
-- [X] update the form names xPosition and yPosition to be x and y because I think I can then reuse the technique for creating the commands again when I load them from local storage.
+- [x] update the form names xPosition and yPosition to be x and y because I think I can then reuse the technique for creating the commands again when I load them from local storage.
 - [ ] The demo programs can be saved as JSON files and be loaded the same way as the local storage.
 - [ ] A README that explains the project
 
 If I can accomplish the above and also create a decent bootstrap frontend for it, I will be done.
+
+I just learned of dialog boxes. I think I will implement that with the localstorage and then work on making the application pretty and do the little things like README docs + information about the commands.
